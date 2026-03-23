@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAXWEBDEV</title>
+<style>
+/* Full page hacker style */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Courier New', monospace;
+    color: #00ffcc;
+    background: black;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* Canvas full screen */
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Content overlays */
+nav, section, footer, .hero, .floating-btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* Glowing text */
+h1, h2, h3, p {
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.8);
+    border-bottom: 1px solid #00ffcc;
+}
+
+nav a {
+    color: #00ffcc;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover { color: white; }
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.typing {
+    border-right: 3px solid #00ffcc;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 4s steps(40, end) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+/* Buttons */
+.btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #00ffcc;
+    color: black;
+    box-shadow: 0 0 15px #00ffcc;
+}
+
+/* Sections & Cards */
+section { padding: 60px 20px; text-align: center; }
+.card {
+    border: 1px solid #00ffcc;
+    padding: 20px;
+    margin: 10px;
+    display: inline-block;
+    width: 250px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 0 20px #00ffcc;
+    transform: scale(1.05);
+}
+
+/* Pricing Table */
+table { margin: 0 auto; border-collapse: collapse; width: 80%; }
+table, th, td { border: 1px solid #00ffcc; }
+th, td { padding: 15px; text-align: center; }
+
+/* Floating WhatsApp Button */
+.floating-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #00ffcc;
+    color: black;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 0 0 15px #00ffcc;
+    z-index: 1;
+}
+.floating-btn:hover { background: white; }
+
+/* Form Inputs */
+input, textarea {
+    padding: 10px; border: 1px solid #00ffcc;
+    background: black; color: #00ffcc; width: 300px; max-width: 80%;
+}
+textarea { height: 100px; }
+button { cursor: pointer; }
+
+/* Terminal Section */
+#terminal {
+    background: transparent;
+    border: 1px solid #00ffcc;
+    padding: 20px;
+    width: 90%;
+    margin: 0 auto;
+    text-align: left;
+    font-family: monospace;
+    box-shadow: 0 0 20px #00ffcc;
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<nav>
+    <h2>MAXWEBDEV</h2>
+    <div>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1 class="typing">I BUILD WEBSITES & AUTOMATIONS</h1>
+    <p>Developer | Designer | AI Automation Expert</p>
+    <a class="btn" href="https://wa.link/u1u714">Hire Me</a>
+</div>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>I create fast, modern, and powerful websites that help businesses grow and dominate online.</p>
+</section>
+
+<section id="services">
+    <h2>Services</h2>
+    <div class="card"><h3>Website Design</h3><p>Responsive, fast, modern websites.</p></div>
+    <div class="card"><h3>Landing Pages</h3><p>High-converting pages for sales & lead generation.</p></div>
+    <div class="card"><h3>AI Automation</h3><p>Smart systems that work 24/7 for you.</p></div>
+</section>
+
+<section id="portfolio">
+    <h2>My Projects</h2>
+    <div class="card"><h3>Business Website</h3><p>Clean responsive site for a startup.</p></div>
+    <div class="card"><h3>Landing Page</h3><p>High-converting page for sales.</p></div>
+    <div class="card"><h3>AI Automation Tool</h3><p>Automated workflow system for small businesses.</p></div>
+</section>
+
+<section id="pricing">
+    <h2>Pricing</h2>
+    <table>
+        <tr><th>Package</th><th>Description</th><th>Price</th></tr>
+        <tr><td>Basic</td><td>Single-page website</td><td>₦30,000</td></tr>
+        <tr><td>Pro</td><td>Multi-page + Contact form</td><td>₦70,000</td></tr>
+        <tr><td>Premium</td><td>Website + AI automation</td><td>₦100,000</td></tr>
+    </table>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="sendEmail(); return false;">
+        <input type="text" placeholder="Your name" required><br><br>
+        <input type="email" placeholder="Your Email" required><br><br>
+        <textarea placeholder="Your Message" required></textarea><br><br>
+        <button type="submit" class="btn">Send</button>
+    </form>
+</section>
+
+<section id="terminal">
+    <h2>My Hacker Terminal</h2>
+    <pre id="console">> npm run maxwebdev</pre>
+</section>
+
+<footer>© 2026 MAXWEBDEV</footer>
+<a href="https://wa.link/u1u714" class="floating-btn">💬</a>
+
+<script>
+/* Full-page Matrix effect */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01".split("");
+const fontSize = 16;
+const columns = Math.floor(canvas.width / fontSize);
+const drops = Array(columns).fill(0);
+
+function drawMatrix(){
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#00ffcc";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i=0;i<columns;i++){
+        const text = letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i]=0;
+        drops[i]++;
+    }
+}
+setInterval(drawMatrix, 33);
+
+/* Terminal typing effect */
+const consoleText = document.getElementById("console");
+let i=0;
+const text="> Installing awesome website modules...";
+function typeWriter(){ if(i<text.length){ consoleText.innerHTML+=text.charAt(i); i++; setTimeout(typeWriter,50); }}
+typeWriter();
+</script>
+</body>
+</html>
